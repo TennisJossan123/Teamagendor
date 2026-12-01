@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>REBO Meetings</title>
+
+<style>
+
+/* =========================
+   COLORS & GENERAL
+========================= */
+
+:root{
+    --eon-red:#e6001a;
+    --eon-purple:#7a1f8a;
+    --gradient:linear-gradient(
+        135deg,
+        var(--eon-red),
+        var(--eon-purple)
+    );
+
+    --bg:#f6f5f8;
+    --card:#ffffff;
+    --text:#2b2b2b;
+    --shadow:0 10px 22px rgba(0,0,0,0.08);
+    --radius:20px;
+}
+
+*{
+    box-sizing:border-box;
+    font-family:"Segoe UI",Arial,sans-serif;
+}
+
+body{
+    margin:0;
+    padding:28px;
+    background:var(--bg);
+    color:var(--text);
+}
+
+
+/* =========================
+   TABS
+========================= */
+
+.content-section{
+    display:none;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+.content-section.active{
+    display:block;
+}
+
+
+/* =========================
+   HEADINGS
+========================= */
+
+h1{
+    text-align:center;
+    font-size:38px;
+    margin:0 0 18px 0;
+}
+
+h2{
+    margin:12px 0;
+    font-size:20px;
+    color:var(--eon-purple);
+}
+
+
+/* =========================
+   TOP AREA
+========================= */
+
+.topbar{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:26px;
+}
+
+
+/* =========================
+   TIMER
+========================= */
+
+.timer-column{
+    text-align:center;
+}
+
+.timer{
+    font-size:28px;
+    font-weight:700;
+    padding:10px 22px;
+    border-radius:14px;
+    background:var(--gradient);
+    color:#fff;
+    display:inline-block;
+    box-shadow:var(--shadow);
+    min-width:120px;
+}
+
+.timer-buttons{
+    margin-top:10px;
+}
+
+.timer-buttons button{
+    margin:0 6px;
+    padding:6px 14px;
+    font-size:14px;
+    border-radius:999px;
+    border:none;
+    background:#fff;
+    cursor:pointer;
+    box-shadow:var(--shadow);
+}
+
+
+/* =========================
+   MODERATOR / TIMEKEEPER
+========================= */
+
+.rolebox{
+    background:#fff;
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(0,0,0,0.04);
+    padding:10px 12px;
+    position:relative;
+}
+
+.rolebox::before{
+    content:"";
+    position:absolute;
+    inset:-2px;
+    border-radius:18px;
+    background:var(--gradient);
+    z-index:-1;
+}
+
+.dual-rolebox{
+    min-width:440px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0;
+}
+
+.roleperiod{
+    padding:0 12px;
+}
+
+.roleperiod:first-child{
+    border-right:1px solid #e7e2ea;
+}
+
+.roleperiod-title{
+    font-size:12px;
+    font-weight:800;
+    color:var(--eon-red);
+    text-transform:uppercase;
+    letter-spacing:.4px;
+    margin:0 0 4px 2px;
+}
+
+.roleline{
+    display:flex;
+    justify-content:space-between;
+    gap:14px;
+    padding:4px 2px;
+    font-size:14px;
+}
+
+.rolelabel{
+    font-weight:700;
+    color:var(--eon-purple);
+}
+
+.rolename{
+    font-weight:700;
+    color:var(--text);
+}
+
+
+/* =========================
+   PAGE LAYOUT
+========================= */
+
+.container{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:22px;
+}
+
+.card{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:20px 22px;
+    box-shadow:var(--shadow);
+}
+
+
+/* =========================
+   CLOCK
+========================= */
+
+.clock{
+    font-size:34px;
+    font-weight:750;
+    padding:10px 18px;
+    border-radius:16px;
+    background:var(--gradient);
+    color:#fff;
+    display:inline-block;
+    margin-bottom:14px;
+}
+
+
+/* =========================
+   TABLE
+========================= */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    text-align:left;
+    padding-bottom:10px;
+    font-size:15px;
+}
+
+td{
+    padding:8px 6px;
+    vertical-align:top;
+}
+
+tr:not(:last-child) td{
+    border-bottom:1px solid #eee;
+}
+
+
+/* =========================
+   GUIDELINES
+========================= */
+
+ul{
+    padding-left:18px;
+    margin:8px 0 0 0;
+}
+
+li{
+    margin-bottom:10px;
+    line-height:1.45;
+}
+
+.actions-box{
+    margin-top:18px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:900px){
+
+    body{
+        padding:18px;
+    }
+
+    .container{
+        grid-template-columns:1fr;
+    }
+
+    .dual-rolebox{
+        min-width:0;
+        width:min(420px,92vw);
+        grid-template-columns:1fr;
+    }
+
+    .roleperiod{
+        padding:6px 4px;
+    }
+
+    .roleperiod:first-child{
+        border-right:none;
+        border-bottom:1px solid #e7e2ea;
+        padding-bottom:10px;
+        margin-bottom:4px;
+    }
+
+}
+
+/* Weekly view */
+body.weekly-view{
+    padding:clamp(16px,3.33vw,48px);
+    background:#f8f5f7;
+    color:#28202c;
+}
+
+.meeting-header{
+    max-width:1440px;
+    margin:0 auto 24px;
+}
+
+.weekly-view .meeting-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:14px 24px;
+    margin-bottom:32px;
+}
+
+.meeting-header h1{
+    margin:0;
+    text-align:left;
+    font-size:clamp(1.8rem,3.2vw,2.375rem);
+    line-height:1.15;
+}
+
+.button-container{
+    display:flex;
+    width:max-content;
+    max-width:100%;
+    gap:4px;
+    padding:4px;
+    margin:0 auto;
+    border:1px solid #e9dfeb;
+    border-radius:999px;
+    background:white;
+}
+
+.weekly-view .button-container{
+    margin:0;
+}
+
+.tab-button{
+    background:transparent;
+    color:#5e5263;
+    border:none;
+    padding:9px 18px;
+    border-radius:999px;
+    cursor:pointer;
+    font-size:0.9375rem;
+    font-weight:700;
+}
+
+.tab-button.active{
+    background:#761e85;
+    color:white;
+}
+
+.tab-button:focus-visible,
+#weekly a:focus-visible,
+#weekly summary:focus-visible{
+    outline:2px solid #761e85;
+    outline-offset:3px;
+}
+
+#weekly{
+    max-width:1440px;
+    margin:0 auto;
+    padding:0;
+    background:transparent;
+}
+
+.weekly-question-banner{
+    padding:clamp(20px,2.4vw,34px);
+    margin-bottom:24px;
+    color:white;
+    border-radius:22px;
+    background:linear-gradient(105deg,#c40e23,#651577);
+    box-shadow:0 8px 28px rgba(79,48,76,.13);
+}
+
+.weekly-question-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px 20px;
+    margin-bottom:14px;
+}
+
+.weekly-question-header h2{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0;
+    color:inherit;
+    font-size:1.0625rem;
+}
+
+.weekly-question-header h2::before{
+    content:"";
+    flex:0 0 17px;
+    height:21px;
+    background:currentColor;
+    clip-path:polygon(52% 0,88% 0,65% 37%,100% 37%,24% 100%,40% 56%,0 56%);
+}
+
+.weekly-question-date{
+    padding:8px 16px;
+    border-radius:999px;
+    color:#671674;
+    background:#f5e4f5;
+    font-weight:700;
+    font-size:.9375rem;
+    text-transform:capitalize;
+}
+
+.weekly-featured-question{
+    max-width:70ch;
+    margin:0;
+    font-size:clamp(1.25rem,2.1vw,1.7rem);
+    font-weight:700;
+    line-height:1.35;
+}
+
+.weekly-role-cards,
+.weekly-content-cards{
+    display:grid;
+    gap:24px;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+.weekly-role-cards{
+    margin-bottom:24px;
+}
+
+.weekly-content-cards{
+    grid-template-columns:minmax(0,1.19fr) minmax(0,1fr);
+}
+
+.weekly-panel{
+    min-width:0;
+    padding:clamp(18px,2vw,25px);
+    background:white;
+    border:1px solid #f0e9ef;
+    border-radius:20px;
+    box-shadow:0 8px 24px rgba(79,48,76,.08);
+}
+
+.weekly-role-card{
+    padding:16px 22px;
+    border-radius:16px;
+}
+
+.weekly-role-card h2{
+    margin:0 0 10px;
+    font-size:.9375rem;
+    color:#761e85;
+}
+
+.weekly-role-card dl{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px 16px;
+    margin:0;
+}
+
+.weekly-role-card dl > div{
+    display:flex;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:4px 10px;
+}
+
+.weekly-role-card dt{
+    color:#5e5263;
+    font-size:.875rem;
+}
+
+.weekly-role-card dd{
+    margin:0;
+    font-weight:700;
+}
+
+.weekly-panel-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:18px;
+}
+
+.weekly-panel-heading h2{
+    color:#28202c;
+    margin:0;
+    font-size:1.5rem;
+}
+
+#weeklyClock{
+    margin:0;
+    padding:7px 13px;
+    background:#f2e6f5;
+    color:#761e85;
+    border-radius:12px;
+    font-size:1.375rem;
+    font-variant-numeric:tabular-nums;
+}
+
+.weekly-agenda-table th,
+.weekly-agenda-table td{
+    padding:10px 12px;
+}
+
+.weekly-agenda-table th{
+    color:#761e85;
+    background:#faf5fa;
+    font-size:.875rem;
+}
+
+.weekly-agenda-table td:first-child{
+    white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+    font-weight:700;
+}
+
+.weekly-agenda-table td:nth-child(2){
+    color:#5e5263;
+}
+
+.weekly-agenda-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:12px 16px;
+    border-top:1px solid #eee8ee;
+    margin-top:18px;
+    padding-top:12px;
+}
+
+.weekly-agenda-footer:has(details[open]) .weekly-guidelines{
+    flex-basis:100%;
+}
+
+.weekly-guidelines{
+    padding:8px 0;
+    font-size:.9375rem;
+}
+
+.weekly-guidelines summary{
+    color:#761e85;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.weekly-agenda-footer a{
+    display:inline-block;
+    padding:8px 14px;
+    border-radius:999px;
+    background:#f2e6f5;
+    color:#761e85;
+    font-size:.875rem;
+    font-weight:700;
+    text-decoration:none;
+}
+
+.weekly-agenda-footer a:hover{
+    text-decoration:underline;
+}
+
+.weekly-questions{
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+
+.weekly-questions > li{
+    margin:0;
+    padding:9px 0;
+    line-height:1.45;
+    border-bottom:1px solid #eee8ee;
+}
+
+.weekly-questions > li:last-of-type,
+.weekly-questions > li:has(+ li[hidden]:last-child){
+    border-bottom:0;
+}
+
+@media(max-width:760px){
+    .weekly-role-cards,
+    .weekly-content-cards{
+        grid-template-columns:1fr;
+        gap:14px;
+    }
+
+    .weekly-view .meeting-header{
+        margin-bottom:20px;
+    }
+
+    .weekly-agenda-table th,
+    .weekly-agenda-table td{
+        padding:8px 5px;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body class="weekly-view">
+
+
+<!-- =====================================================
+     TABS
+===================================================== -->
+
+<header class="meeting-header">
+    <h1 id="weeklyHeading">REBO Weekly meeting</h1>
+    <nav class="button-container" aria-label="Mötesvyer">
+        <button type="button" class="tab-button active" aria-pressed="true" aria-controls="weekly" onclick="showTab('weekly',this)">
+            Weekly
+        </button>
+        <button type="button" class="tab-button" aria-pressed="false" aria-controls="monthly" onclick="showTab('monthly',this)">
+            Monthly
+        </button>
+    </nav>
+</header>
+
+
+
+<!-- =====================================================
+     WEEKLY
+===================================================== -->
+
+<div id="weekly" class="content-section active">
+    <section class="weekly-question-banner" id="weeklyQuestionBanner" aria-labelledby="weeklyQuestionTitle" hidden>
+        <div class="weekly-question-header">
+            <h2 id="weeklyQuestionTitle">Veckans fråga</h2>
+            <time class="weekly-question-date" id="weeklyQuestionDate"></time>
+        </div>
+        <p class="weekly-featured-question" id="weeklyFeaturedQuestion"></p>
+    </section>
+
+    <div class="weekly-role-cards">
+        <section class="weekly-panel weekly-role-card" aria-labelledby="weeklyCurrentLabel">
+            <h2 id="weeklyCurrentLabel">Den här veckan</h2>
+            <dl>
+                <div><dt>Moderator</dt><dd id="weeklyModerator">–</dd></div>
+                <div><dt>Timekeeper</dt><dd id="weeklyTimekeeper">–</dd></div>
+            </dl>
+        </section>
+
+        <section class="weekly-panel weekly-role-card" aria-labelledby="weeklyNextLabel">
+            <h2 id="weeklyNextLabel">Nästa vecka</h2>
+            <dl>
+                <div><dt>Moderator</dt><dd id="weeklyNextModerator">–</dd></div>
+                <div><dt>Timekeeper</dt><dd id="weeklyNextTimekeeper">–</dd></div>
+            </dl>
+        </section>
+    </div>
+
+    <div class="weekly-content-cards">
+        <section class="weekly-panel" aria-labelledby="weeklyAgendaTitle">
+            <div class="weekly-panel-heading">
+                <h2 id="weeklyAgendaTitle">Agenda</h2>
+                <div class="clock" id="weeklyClock" title="Aktuell tid i Stockholm">--:--</div>
+            </div>
+
+            <table class="weekly-agenda-table" aria-labelledby="weeklyAgendaTitle">
+                <thead>
+                    <tr>
+                        <th scope="col">Tid</th>
+                        <th scope="col">Ansvarig</th>
+                        <th scope="col">Punkt</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><time datetime="08:15">08:15</time></td>
+                        <td>Moderator</td>
+                        <td>Incheckning</td>
+                    </tr>
+                    <tr>
+                        <td><time datetime="08:16">08:16</time></td>
+                        <td>Moderator</td>
+                        <td>Teamfråga</td>
+                    </tr>
+                    <tr>
+                        <td><time datetime="08:21">08:21</time></td>
+                        <td>Chef</td>
+                        <td>Info om veckan</td>
+                    </tr>
+                    <tr>
+                        <td><time datetime="08:26">08:26</time></td>
+                        <td>Alla</td>
+                        <td>Uppdateringar, problem, hjälp</td>
+                    </tr>
+                    <tr>
+                        <td><time datetime="08:45">08:45</time></td>
+                        <td>Moderator</td>
+                        <td>Allokering av rekryteringar</td>
+                    </tr>
+                    <tr>
+                        <td><time datetime="08:50">08:50</time></td>
+                        <td>Timekeeper</td>
+                        <td>Actions</td>
+                    </tr>
+                    <tr>
+                        <td><time datetime="08:52">08:52</time></td>
+                        <td>Alla</td>
+                        <td>Feedback på mötet</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="weekly-agenda-footer">
+                <details class="weekly-guidelines">
+                    <summary>REBO Guidelines</summary>
+                    <ul>
+                    <li>We start and end in time</li>
+                    <li>We come prepared to the meeting</li>
+                    <li>There will always be a moderator and timekeeper</li>
+                    <li>If you are not present, hand over the information to someone else</li>
+                    <li>We act with good intentions</li>
+                    <li>We listen to each other</li>
+                    <li>We help each other and offer support</li>
+                    <li>We dare to tell our thoughts</li>
+                    <li>We give constructive feedback</li>
+                    <li>We give sensitive feedback in JF</li>
+                    </ul>
+                </details>
+                <a href="https://teams.microsoft.com/l/entity/com.microsoft.teamspace.tab.planner/_djb2_msteams_prefix_1812266697?context=%7B%22channelId%22%3A%2219%3A9fbb919437a84059bff6395c20a981bb%40thread.skype%22%7D&amp;tenantId=b914a242-e718-443b-a47c-6b4c649d8c0a" target="_blank" rel="noopener">
+                    Actions · REBO Planner
+                </a>
+            </div>
+        </section>
+
+        <section class="weekly-panel" aria-labelledby="weeklyQuestionsTitle">
+            <div class="weekly-panel-heading">
+                <h2 id="weeklyQuestionsTitle">Teamfrågor</h2>
+            </div>
+            <ol class="weekly-questions" role="list">
+            <li>Vad har gått smidigare än förväntat i ditt arbete den senaste veckan?</li>
+            <li>När tänkte du senast på E.ONs slutkunder i ditt arbete? Berätta kort om situationen och vad som fick dig att tänka på dem.</li>
+            <li>När utmanade du senast någon du jobbar med att tänka annorlunda, och hur tog du upp det? Det kan till exempel handla om mångfald, kandidathantering eller ett arbetssätt som du såg kunde fungera bättre.</li>
+            <li>Vilket resultat från ditt arbete på sistone skulle du vilja lyfta som ett exempel på vad vårt team bidrar med?</li>
+            <li>Vad har hjälpt dig att spara tid i jobbet den senaste tiden?</li>
+            <li>Vilken fråga från en kandidat, chef eller kollega har fått dig att stanna upp och tänka till på sistone?</li>
+            <li>När har ett samarbete i teamet gjort skillnad den senaste tiden, och vad gjorde att det fungerade bra?</li>
+            <li>Hur har du använt ett digitalt verktyg för att göra ett moment i ditt arbete enklare eller bättre?</li>
+            </ol>
+        </section>
+    </div>
+</div>
+
+
+<!-- =====================================================
+     MONTHLY
+===================================================== -->
+
+<div id="monthly" class="content-section">
+
+<h1>REBO Monthly meeting</h1>
+
+
+<div class="topbar">
+
+
+    <!-- MONTHLY TIMER -->
+
+    <div class="timer-column">
+
+        <div
+            class="timer"
+            id="monthlyTimer"
+        >
+            05:00
+        </div>
+
+        <div class="timer-buttons">
+
+            <button
+                type="button"
+                onclick="startMonthlyTimer(5)"
+            >
+                5 min
+            </button>
+
+            <button
+                type="button"
+                onclick="startMonthlyTimer(10)"
+            >
+                10 min
+            </button>
+
+            <button
+                type="button"
+                onclick="startMonthlyTimer(15)"
+            >
+                15 min
+            </button>
+
+            <button
+                type="button"
+                onclick="startMonthlyTimer(20)"
+            >
+                20 min
+            </button>
+
+            <button
+                type="button"
+                onclick="startMonthlyTimer(45)"
+            >
+                45 min
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- MONTHLY ROLES -->
+
+    <div
+        class="rolebox dual-rolebox"
+        aria-label="Monthly roles"
+    >
+
+
+        <!-- THIS MONTH -->
+
+        <div class="roleperiod">
+
+            <div
+                class="roleperiod-title"
+                id="monthlyCurrentLabel"
+            >
+                This month
+            </div>
+
+            <div class="roleline">
+
+                <div class="rolelabel">
+                    Moderator:
+                </div>
+
+                <div
+                    class="rolename"
+                    id="monthlyModerator"
+                >
+                    –
+                </div>
+
+            </div>
+
+            <div class="roleline">
+
+                <div class="rolelabel">
+                    Timekeeper:
+                </div>
+
+                <div
+                    class="rolename"
+                    id="monthlyTimekeeper"
+                >
+                    –
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- NEXT MONTH -->
+
+        <div class="roleperiod">
+
+            <div
+                class="roleperiod-title"
+                id="monthlyNextLabel"
+            >
+                Next month
+            </div>
+
+            <div class="roleline">
+
+                <div class="rolelabel">
+                    Moderator:
+                </div>
+
+                <div
+                    class="rolename"
+                    id="monthlyNextModerator"
+                >
+                    –
+                </div>
+
+            </div>
+
+            <div class="roleline">
+
+                <div class="rolelabel">
+                    Timekeeper:
+                </div>
+
+                <div
+                    class="rolename"
+                    id="monthlyNextTimekeeper"
+                >
+                    –
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- MONTHLY CONTENT -->
+
+<div class="container">
+
+
+    <!-- LEFT -->
+
+    <div class="card">
+
+        <div
+            class="clock"
+            id="monthlyClock"
+        >
+            --:--
+        </div>
+
+
+        <h2>
+            Agenda
+        </h2>
+
+
+        <table>
+
+            <tr>
+
+                <th>
+                    #
+                </th>
+
+                <th>
+                    Time
+                </th>
+
+                <th>
+                    Person
+                </th>
+
+                <th>
+                    Agenda
+                </th>
+
+            </tr>
+
+
+
+            <tr>
+
+                <td>1</td>
+
+                <td>10 min</td>
+
+                <td>Moderator</td>
+
+                <td>
+                    Check-in
+                </td>
+
+            </tr>
+
+
+
+            <tr>
+
+                <td>2</td>
+
+                <td>15 min</td>
+
+                <td>Alla</td>
+
+                <td>
+                    Spotlight round
+                </td>
+
+            </tr>
+
+
+
+            <tr>
+
+                <td>3</td>
+
+                <td>45 min</td>
+
+                <td>Roterande</td>
+
+                <td>
+                    REBO fokus – Månadens deep dive
+                </td>
+
+            </tr>
+
+
+
+            <tr>
+
+                <td>4</td>
+
+                <td>5 min</td>
+
+                <td>Alla</td>
+
+                <td>
+                    Paus
+                </td>
+
+            </tr>
+
+
+
+            <tr>
+
+                <td>5</td>
+
+                <td>15 min</td>
+
+                <td>Manager</td>
+
+                <td>
+                    Lindas insikter och reflektioner
+                </td>
+
+            </tr>
+
+
+
+            <tr>
+
+                <td>6</td>
+
+                <td>20 min</td>
+
+                <td>Roterande</td>
+
+                <td>
+                    Månadens inspiration
+                </td>
+
+            </tr>
+
+
+
+            <tr>
+
+                <td>7</td>
+
+                <td>10 min</td>
+
+                <td>Timekeeper</td>
+
+                <td>
+                    Actions framåt
+                </td>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+
+
+    <!-- RIGHT -->
+
+    <div class="card">
+
+        <h2>
+            REBO Guidelines
+        </h2>
+
+        <ul>
+
+            <li>
+                Kom förberedd – Läs i förväg
+            </li>
+
+            <li>
+                Äg ditt område – Alla bidrar med frågor och insikter
+            </li>
+
+            <li>
+                Håll tiden – Kort, skarpt, poängen först
+            </li>
+
+            <li>
+                Prioritera – Vi lyfter bara det som verkligen är viktigt
+            </li>
+
+            <li>
+                Ett ämne i taget – Lyssna fullt ut
+            </li>
+
+            <li>
+                Aktivt deltagande från alla – REBO är allas forum: bidra, utmana, dela
+            </li>
+
+            <li>
+                Alltid lösningsfokuserade
+            </li>
+
+            <li>
+                Inspirera aktivt
+            </li>
+
+            <li>
+                Dokumentera direkt i planner
+            </li>
+
+            <li>
+                Vi avslutar med actions – Alla lämnar mötet med tydliga nästa steg
+            </li>
+
+        </ul>
+
+    </div>
+
+
+</div>
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* =========================
+   TAB SWITCHING
+========================= */
+
+function showTab(tabId,button){
+
+    document
+        .querySelectorAll(".content-section")
+        .forEach(section=>{
+
+            section.classList.remove("active");
+
+        });
+
+
+    document
+        .querySelectorAll(".tab-button")
+        .forEach(tabButton=>{
+
+            tabButton.classList.remove("active");
+            tabButton.setAttribute("aria-pressed", "false");
+
+        });
+
+
+    document
+        .getElementById(tabId)
+        .classList.add("active");
+
+
+    button.classList.add("active");
+    button.setAttribute("aria-pressed", "true");
+
+    const isWeekly = tabId === "weekly";
+    document.body.classList.toggle("weekly-view", isWeekly);
+    document.getElementById("weeklyHeading").hidden = !isWeekly;
+
+}
+
+
+
+/* =========================
+   STOCKHOLM CLOCK
+========================= */
+
+function getStockholmTime(){
+
+    return new Date()
+        .toLocaleTimeString(
+            "sv-SE",
+            {
+                timeZone:"Europe/Stockholm",
+                hour:"2-digit",
+                minute:"2-digit"
+            }
+        );
+
+}
+
+
+function updateClocks(){
+
+    const time=
+        getStockholmTime();
+
+
+    document
+        .getElementById("weeklyClock")
+        .innerText=time;
+
+
+    document
+        .getElementById("monthlyClock")
+        .innerText=time;
+
+}
+
+
+updateClocks();
+
+
+setInterval(
+    updateClocks,
+    1000
+);
+
+
+
+/* =========================
+   MONTHLY TIMER
+========================= */
+
+let monthlyTimerInterval;
+
+
+function startMonthlyTimer(minutes){
+
+    clearInterval(
+        monthlyTimerInterval
+    );
+
+
+    let seconds=
+        minutes*60;
+
+
+    function renderMonthlyTimer(){
+
+        const min=
+            String(
+                Math.floor(seconds/60)
+            )
+            .padStart(2,"0");
+
+
+        const sec=
+            String(
+                seconds%60
+            )
+            .padStart(2,"0");
+
+
+        document
+            .getElementById("monthlyTimer")
+            .innerText=
+            `${min}:${sec}`;
+
+    }
+
+
+    renderMonthlyTimer();
+
+
+    monthlyTimerInterval=
+        setInterval(()=>{
+
+            seconds--;
+
+
+            if(seconds<0){
+
+                clearInterval(
+                    monthlyTimerInterval
+                );
+
+                return;
+
+            }
+
+
+            renderMonthlyTimer();
+
+        },1000);
+
+}
+
+
+
+/* =====================================================
+   SEPARATE TEAM LISTS
+===================================================== */
+
+
+/* WEEKLY:
+   S.A is NOT included
+*/
+
+const weeklyTeam=[
+
+    "J.O",
+
+    "E.L",
+
+    "J.A",
+
+    "F.B",
+
+    "M.T",
+
+    "L.P",
+
+    "A.v.D"
+
+];
+
+
+
+/* MONTHLY:
+   S.A IS included
+*/
+
+const monthlyTeam=[
+
+    "J.O",
+
+    "E.L",
+
+    "J.A",
+
+    "F.B",
+
+    "M.T",
+
+    "L.P",
+
+    "A.v.D",
+
+    "S.A"
+
+];
+
+
+
+/* =====================================================
+   ISO WEEK NUMBER
+===================================================== */
+
+function getISOWeek(date){
+
+    const d=
+        new Date(date);
+
+
+    d.setHours(
+        0,
+        0,
+        0,
+        0
+    );
+
+
+    d.setDate(
+        d.getDate()
+        +
+        3
+        -
+        (
+            d.getDay()+6
+        )
+        %
+        7
+    );
+
+
+    const week1=
+        new Date(
+            d.getFullYear(),
+            0,
+            4
+        );
+
+
+    return 1+
+        Math.round(
+
+            (
+                (
+                    d-week1
+                )
+                /
+                86400000
+                -
+                3
+                +
+                (
+                    week1.getDay()+6
+                )
+                %
+                7
+            )
+            /
+            7
+
+        );
+
+}
+
+
+
+/* =====================================================
+   GET MONDAY
+===================================================== */
+
+function getMonday(date){
+
+    const d=
+        new Date(date);
+
+
+    d.setHours(
+        0,
+        0,
+        0,
+        0
+    );
+
+
+    const day=
+        (
+            d.getDay()+6
+        )
+        %
+        7;
+
+
+    d.setDate(
+        d.getDate()-day
+    );
+
+
+    return d;
+
+}
+
+
+
+/* =====================================================
+   WEEKLY ROTATION
+   Changes every Monday
+===================================================== */
+
+
+/*
+   Starting point:
+
+   Week beginning
+   17 August 2026
+
+   Moderator = J.O
+   Timekeeper = E.L
+*/
+
+const weeklyBaseMonday=
+    new Date(
+        2026,
+        7,
+        17
+    );
+
+
+const currentMonday=
+    getMonday(
+        new Date()
+    );
+
+
+const millisecondsPerWeek=
+    7
+    *
+    24
+    *
+    60
+    *
+    60
+    *
+    1000;
+
+
+const weeksFromBase=
+    Math.round(
+
+        (
+            currentMonday
+            -
+            weeklyBaseMonday
+        )
+        /
+        millisecondsPerWeek
+
+    );
+
+
+
+const weeklyModeratorIndex=
+    (
+        (
+            weeksFromBase
+            %
+            weeklyTeam.length
+        )
+        +
+        weeklyTeam.length
+    )
+    %
+    weeklyTeam.length;
+
+
+
+const weeklyTimekeeperIndex=
+    (
+        weeklyModeratorIndex+1
+    )
+    %
+    weeklyTeam.length;
+
+
+
+const weeklyNextModeratorIndex=
+    weeklyTimekeeperIndex;
+
+
+
+const weeklyNextTimekeeperIndex=
+    (
+        weeklyNextModeratorIndex+1
+    )
+    %
+    weeklyTeam.length;
+
+
+
+const currentWeek=
+    getISOWeek(
+        currentMonday
+    );
+
+
+
+const nextMonday=
+    new Date(
+        currentMonday
+    );
+
+
+nextMonday.setDate(
+    nextMonday.getDate()+7
+);
+
+
+
+const nextWeek=
+    getISOWeek(
+        nextMonday
+    );
+
+
+
+/* WEEKLY NAMES */
+
+document
+    .getElementById("weeklyModerator")
+    .innerText=
+    weeklyTeam[
+        weeklyModeratorIndex
+    ];
+
+
+document
+    .getElementById("weeklyTimekeeper")
+    .innerText=
+    weeklyTeam[
+        weeklyTimekeeperIndex
+    ];
+
+
+document
+    .getElementById("weeklyNextModerator")
+    .innerText=
+    weeklyTeam[
+        weeklyNextModeratorIndex
+    ];
+
+
+document
+    .getElementById("weeklyNextTimekeeper")
+    .innerText=
+    weeklyTeam[
+        weeklyNextTimekeeperIndex
+    ];
+
+
+
+/* WEEKLY LABELS */
+
+document
+    .getElementById("weeklyCurrentLabel")
+    .innerText=
+    `Den här veckan · v. ${currentWeek}`;
+
+
+document
+    .getElementById("weeklyNextLabel")
+    .innerText=
+    `Nästa vecka · v. ${nextWeek}`;
+
+
+
+/* Monday keeps today's meeting question. Tuesday through Sunday show the following Monday. */
+const stockholmDateParts = new Intl.DateTimeFormat("sv-SE", {
+    timeZone:"Europe/Stockholm",
+    year:"numeric",
+    month:"numeric",
+    day:"numeric"
+}).formatToParts(new Date());
+const { year, month, day } = Object.fromEntries(
+    stockholmDateParts.map(({ type, value }) => [type, value])
+);
+const stockholmToday = new Date(Number(year), Number(month) - 1, Number(day));
+const questionMeetingMonday = getMonday(stockholmToday);
+if (stockholmToday.getDay() !== 1) {
+    questionMeetingMonday.setDate(questionMeetingMonday.getDate() + 7);
+}
+
+/* The first team question was used at the 16 November 2026 meeting. */
+const firstQuestionMonday = new Date(2026, 10, 16);
+const weeklyQuestions = document.querySelectorAll(".weekly-questions > li");
+const weeksSinceFirstQuestion = Math.round(
+    (questionMeetingMonday - firstQuestionMonday) / millisecondsPerWeek
+);
+const weeklyQuestionCount = weeklyQuestions.length;
+const weeklyQuestionIndex = (
+    (weeksSinceFirstQuestion % weeklyQuestionCount) + weeklyQuestionCount
+) % weeklyQuestionCount;
+
+const highlightedQuestion = weeklyQuestions[weeklyQuestionIndex];
+const meetingDateElement = document.getElementById("weeklyQuestionDate");
+const meetingYear = questionMeetingMonday.getFullYear();
+const meetingMonth = String(questionMeetingMonday.getMonth() + 1).padStart(2, "0");
+const meetingDay = String(questionMeetingMonday.getDate()).padStart(2, "0");
+
+meetingDateElement.dateTime = `${meetingYear}-${meetingMonth}-${meetingDay}`;
+meetingDateElement.textContent = questionMeetingMonday.toLocaleDateString("sv-SE", {
+    weekday:"long",
+    day:"numeric",
+    month:"long"
+});
+document.getElementById("weeklyFeaturedQuestion").textContent = highlightedQuestion.textContent;
+highlightedQuestion.hidden = true;
+document.getElementById("weeklyQuestionsTitle").textContent = "Övriga teamfrågor";
+document.getElementById("weeklyQuestionBanner").hidden = false;
+
+
+/* =====================================================
+   MONTHLY ROTATION
+   Changes ONLY on the 1st of each month
+===================================================== */
+
+
+/*
+   Starting point:
+
+   August 2026
+
+   Moderator = J.O
+   Timekeeper = E.L
+
+   Monthly team also includes S.A.
+*/
+
+const monthlyBaseYear=
+    2026;
+
+
+const monthlyBaseMonth=
+    7;
+/*
+   JavaScript months:
+   January = 0
+   August = 7
+*/
+
+
+const today=
+    new Date();
+
+
+const currentYear=
+    today.getFullYear();
+
+
+const currentMonth=
+    today.getMonth();
+
+
+
+/*
+   Calculate number of calendar months
+   since August 2026.
+*/
+
+const monthsFromBase=
+    (
+        currentYear*12
+        +
+        currentMonth
+    )
+    -
+    (
+        monthlyBaseYear*12
+        +
+        monthlyBaseMonth
+    );
+
+
+
+const monthlyModeratorIndex=
+    (
+        (
+            monthsFromBase
+            %
+            monthlyTeam.length
+        )
+        +
+        monthlyTeam.length
+    )
+    %
+    monthlyTeam.length;
+
+
+
+const monthlyTimekeeperIndex=
+    (
+        monthlyModeratorIndex+1
+    )
+    %
+    monthlyTeam.length;
+
+
+
+const monthlyNextModeratorIndex=
+    monthlyTimekeeperIndex;
+
+
+
+const monthlyNextTimekeeperIndex=
+    (
+        monthlyNextModeratorIndex+1
+    )
+    %
+    monthlyTeam.length;
+
+
+
+/* =========================
+   MONTH NAMES
+========================= */
+
+const currentMonthName=
+    today.toLocaleDateString(
+        "en-GB",
+        {
+            month:"long"
+        }
+    );
+
+
+
+const nextMonthDate=
+    new Date(
+        currentYear,
+        currentMonth+1,
+        1
+    );
+
+
+
+const nextMonthName=
+    nextMonthDate.toLocaleDateString(
+        "en-GB",
+        {
+            month:"long"
+        }
+    );
+
+
+
+/* =========================
+   MONTHLY NAMES
+========================= */
+
+document
+    .getElementById("monthlyModerator")
+    .innerText=
+    monthlyTeam[
+        monthlyModeratorIndex
+    ];
+
+
+document
+    .getElementById("monthlyTimekeeper")
+    .innerText=
+    monthlyTeam[
+        monthlyTimekeeperIndex
+    ];
+
+
+document
+    .getElementById("monthlyNextModerator")
+    .innerText=
+    monthlyTeam[
+        monthlyNextModeratorIndex
+    ];
+
+
+document
+    .getElementById("monthlyNextTimekeeper")
+    .innerText=
+    monthlyTeam[
+        monthlyNextTimekeeperIndex
+    ];
+
+
+
+/* =========================
+   MONTHLY LABELS
+========================= */
+
+document
+    .getElementById("monthlyCurrentLabel")
+    .innerText=
+    `This month · ${currentMonthName}`;
+
+
+document
+    .getElementById("monthlyNextLabel")
+    .innerText=
+    `Next month · ${nextMonthName}`;
+
+
+</script>
+
+
+</body>
+
+</html>
